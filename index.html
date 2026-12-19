@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Age Calculator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;text-align:center;background:#f0f0f0;padding:20px}
+.box{background:white;padding:25px;border-radius:15px;max-width:350px;margin:auto;box-shadow:0 4px 15px rgba(0,0,0,0.1)}
+input{padding:12px;width:90%;font-size:16px;margin:10px 0;border:2px solid #ddd;border-radius:10px}
+button{padding:12px 25px;background:#007bff;color:white;border:none;border-radius:10px;font-size:16px}
+h1{color:#007bff}
+#result{font-size:20px;font-weight:bold;margin-top:15px;color:#333}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🎂 Age Calculator</h1>
+<p>Enter your date of birth:</p>
+<input type="date" id="dob">
+<br>
+<button onclick="calcAge()">Calculate Age</button>
+<p id="result"></p>
+</div>
+<script>
+function calcAge(){
+let dob = new Date(document.getElementById("dob").value);
+let today = new Date();
+let age = today.getFullYear() - dob.getFullYear();
+let m = today.getMonth() - dob.getMonth();
+if(m < 0 || (m===0 && today.getDate() < dob.getDate())){ age--; }
+document.getElementById("result").innerText = "You are " + age + " years old 🎉";
+}
+</script>
+</body>
+</html>
